@@ -1,19 +1,19 @@
 {
-    "name": "RahmadTenpoles-baileys",
+    "name": "lloyddevile-baileys",
     "version": "2.0.0",
-    "description": "baileys modifikasi by rahmad",
+    "description": "Baileys modifikasi oleh lloyddevile",
     "keywords": [
         "whatsapp",
-        "laurine-wabot",
+        "lloyddevile",
         "baileys",
         "whatsapp-web",
         "whatsapp-chat",
         "whatsapp-group",
         "botwa",
-        "stvnnvs"
+        "whatsapp-library"
     ],
     "license": "MIT",
-    "author": "Anjau Gurinjay",
+    "author": "lloyddevile",
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
     "files": [
