@@ -361,7 +361,32 @@ export const generateWAMessageContent = async (
 	options: MessageContentGenerationOptions
 ) => {
 	let m: WAMessageContent = {}
-	if ('text' in message) {
+	if ('interactiveMessage' in message) {
+		const card = message.interactiveMessage;
+		const flow = card.nativeFlowMessage;
+		if (!flow?.buttons?.length) throw new Error('Native flow requires buttons');
+		let header = card.header || { title: '', subtitle: '', hasMediaAttachment: false };
+		if (card.thumbnail) {
+			const image = typeof card.thumbnail === 'string' ? { url: card.thumbnail } : card.thumbnail;
+			const media = await prepareWAMessageMedia({ image }, options);
+			header = { ...header, ...media, hasMediaAttachment: true };
+		}
+		const interactiveMessage: proto.Message.IInteractiveMessage = {
+			header,
+			body: card.body || { text: card.title || ' ' },
+			footer: typeof card.footer === 'string' ? { text: card.footer } : card.footer,
+			nativeFlowMessage: { messageParamsJson: '{}', ...flow },
+			contextInfo: card.contextInfo
+		};
+		m = { interactiveMessage };
+		if ((options.jid?.endsWith('@g.us') || card.wrapNativeFlow) && !('viewOnce' in message && message.viewOnce)) {
+			m = { viewOnceMessage: { message: {
+				messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
+				interactiveMessage
+			} } };
+		}
+	}
+	else if ('text' in message) {
 		const extContent = { text: message.text } as WATextMessage
 
 		let urlInfo = message.linkPreview

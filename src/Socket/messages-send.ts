@@ -1,3 +1,4 @@
+import { nativeFlowNodes } from './niskala-flow.js'
 import NodeCache from '@cacheable/node-cache'
 import { Boom } from '@hapi/boom'
 import { proto } from '../../WAProto/index.js'
@@ -378,6 +379,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		const { user, server } = jidDecode(jid)!
 		const statusJid = 'status@broadcast'
 		const isGroup = server === 'g.us'
+		additionalNodes = nativeFlowNodes(jid, message, additionalNodes)
 		const isStatus = jid === statusJid
 		const isLid = server === 'lid'
 		const isNewsletter = server === 'newsletter'
@@ -414,7 +416,8 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		}
 
 		await authState.keys.transaction(async () => {
-			const mediaType = getMediaType(message)
+			const header = normalizeMessageContent(message)?.interactiveMessage?.header
+			const mediaType = header?.hasMediaAttachment ? getMediaType(header) : getMediaType(message)
 			if (mediaType) {
 				extraAttrs['mediatype'] = mediaType
 			}

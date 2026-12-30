@@ -248,6 +248,18 @@ export type AnyRegularMessageContent = (
 	ViewOnce
 
 export type AnyMessageContent =
+	| {
+    interactiveMessage: {
+        title?: string;
+        thumbnail?: WAMediaUpload | string;
+        wrapNativeFlow?: boolean;
+        header?: proto.Message.InteractiveMessage.IHeader;
+        body?: proto.Message.InteractiveMessage.IBody;
+        footer?: string | proto.Message.InteractiveMessage.IFooter;
+        nativeFlowMessage: proto.Message.InteractiveMessage.INativeFlowMessage;
+        contextInfo?: proto.IContextInfo;
+    };
+	  }
 	| AnyRegularMessageContent
 	| {
 			forward: WAMessage

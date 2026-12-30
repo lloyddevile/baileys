@@ -1,7 +1,7 @@
 {
-  "name": "baileys",
+  "name": "niskala-baileys",
   "type": "module",
-  "version": "6.7.24",
+  "version": "6.7.24-niskala.6",
   "description": "A WebSockets library for interacting with WhatsApp Web",
   "keywords": [
     "whatsapp",
@@ -9,7 +9,7 @@
   ],
   "homepage": "https://github.com/WhiskeySockets/Baileys/",
   "repository": {
-    "url": "git@github.com:WhiskeySockets/Baileys.git"
+    "url": "https://github.com/lloyddevile/baileys.git"
   },
   "license": "MIT",
   "author": "Rajeh Taher",
@@ -32,10 +32,7 @@
     "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
     "lint": "tsc && eslint src --ext .js,.ts",
     "lint:fix": "npm run format && npm run lint --fix",
-    "prepack": "npm run build",
-    "prepare": "npm run build",
     "preinstall": "node ./engine-requirements.js",
-    "release": "release-it",
     "test": "node --experimental-vm-modules ./node_modules/.bin/jest"
   },
   "dependencies": {
@@ -43,7 +40,7 @@
     "@hapi/boom": "^9.1.3",
     "async-mutex": "^0.5.0",
     "axios": "^1.6.0",
-    "libsignal": "git+https://github.com/whiskeysockets/libsignal-node",
+    "libsignal": "https://codeload.github.com/WhiskeySockets/libsignal-node/tar.gz/64345d0e30ca6adba46d76a90f9546270002fe7d",
     "music-metadata": "^11.7.0",
     "pino": "^9.6",
     "protobufjs": "^7.2.4",
@@ -53,7 +50,7 @@
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.31.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^16.0.0",
+    "@types/node": "22.20.8",
     "@types/ws": "^8.0.0",
     "@typescript-eslint/eslint-plugin": "^8.32.0",
     "@typescript-eslint/parser": "^8.32.0",
@@ -73,11 +70,11 @@
     "protobufjs-cli": "^1.1.3",
     "release-it": "^15.10.3",
     "ts-jest": "^29.4.0",
-    "tsc-esm-fix": "^3.1.2",
+    "tsc-esm-fix": "3.1.2",
     "tsx": "^4.20.3",
     "typedoc": "^0.27.9",
     "typedoc-plugin-markdown": "4.4.2",
-    "typescript": "^5.8.2"
+    "typescript": "5.8.3"
   },
   "peerDependencies": {
     "audio-decode": "^2.1.3",
@@ -99,5 +96,6 @@
   "packageManager": "yarn@4.9.2",
   "engines": {
     "node": ">=20.0.0"
-  }
+  },
+  "private": true
 }
